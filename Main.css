@@ -1,0 +1,84 @@
+/* ===== GLOBAL ===== */
+* {
+    user-select: none;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  /* ===== CENTERING WRAPPER ===== */
+  #BoardWrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* ===== BOARD ===== */
+  #Board {
+    --cols: 8;
+    --rows: 8;
+    --cell: 70px;
+  
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), var(--cell));
+    grid-template-rows: repeat(var(--rows), var(--cell));
+    width: max-content;
+    height: max-content;
+  
+    border: 10px solid #333;
+    overflow: hidden;
+  
+    /* bulletproof checkerboard */
+    background: repeating-conic-gradient(
+      rgb(175,175,175) 0% 25%,
+      rgb(200,200,200) 0% 50%
+    );
+    background-size: calc(var(--cell) * 2) calc(var(--cell) * 2);
+    background-position: 0 0;
+  }
+  
+  /* IMPORTANT: cells must not paint anything */
+  .cell {
+    background: transparent !important;
+  }
+  
+
+  
+  
+  /* ===== ENTITY OVERLAY LAYER ===== */
+  #EntitiesLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  
+  /* ===== ENTITY (the ONLY visible “tiles/words”) ===== */
+  .entity {
+    position: absolute;
+    left: 0;
+    top: 0;
+  
+    width: var(--cell);
+    height: var(--cell);
+  
+    display: grid;
+    place-items: center;
+  
+    font-size: calc(var(--cell) * 0.5);
+    line-height: 1;
+  
+    will-change: transform;
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  
+.entity.no-tween { transition: none !important; }
